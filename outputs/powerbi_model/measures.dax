@@ -1,0 +1,5 @@
+Requests = COUNTROWS(fact_requests)
+SLA met % = DIVIDE(CALCULATE(COUNTROWS(fact_requests), fact_requests[sla_met] = TRUE()), [Requests])
+FCR % = DIVIDE(CALCULATE(COUNTROWS(fact_requests), fact_requests[first_contact_resolution] = TRUE()), [Requests])
+CSAT = AVERAGE(fact_requests[satisfaction_1_5])
+Requests YoY % = VAR PY = CALCULATE([Requests], SAMEPERIODLASTYEAR(dim_date[date])) RETURN DIVIDE([Requests] - PY, PY)
